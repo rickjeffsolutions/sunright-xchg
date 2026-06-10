@@ -1,0 +1,150 @@
+# sunright-xchg — .gitignore
+# last updated: sometime in may i think? check with Renata if something's missing
+# NOTE: do NOT add the lidar cache rules again, already here, scroll down
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-debug.log
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+*.egg
+*.whl
+
+# --- node / frontend ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.next/
+.nuxt/
+.output/
+dist/
+out/
+
+# --- secrets (CRITICAL — Kenji burned us on this in March, never again) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+secrets.yaml
+secrets.yml
+config/local.py
+config/local.js
+# тут были ключи от stripe однажды. не повторять.
+credentials/
+service_account*.json
+firebase_creds*.json
+gcp_sa_*.json
+*_rsa
+*_rsa.pub
+.aws/
+
+# --- LiDAR tile cache (these are HUGE, do not commit ever) ---
+# каждый тайл ~800MB, Valeria чуть не умерла когда запушила в феврале
+lidar_cache/
+lidar_tiles/
+*.laz
+*.las
+*.copc.laz
+tile_index/
+canopy_tiles/
+shadow_maps/
+solar_irradiance_cache/
+*.tif
+*.tiff
+# except the test fixtures — keep those
+!tests/fixtures/*.tif
+
+# --- ML model artifacts (see ticket #CR-2291 re: model registry migration) ---
+models/checkpoints/
+*.pt
+*.pth
+*.onnx
+*.pkl
+# TODO: ask Dmitri if we can gitignore *.joblib too or if CI needs them
+# *.joblib
+
+# --- geo / raster scratch ---
+scratch/
+tmp_rasters/
+*.geojson.bak
+processing_tmp/
+outputs/staged/
+clip_tmp/
+
+# --- parcel valuation outputs (DO NOT COMMIT these contain PII per legal) ---
+valuations/export/
+appraisals/draft/
+owner_data/
+tax_records_raw/
+# 不要问我为什么这些在这里，就是这样
+parcel_pii/
+
+# --- database ---
+*.sqlite
+*.sqlite3
+*.db
+dump.sql
+pg_dump_*.sql
+mongo_backup/
+
+# --- local dev infra ---
+docker-compose.override.yml
+.vagrant/
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraformrc
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.AppleDouble
+.LSOverride
+
+# --- logs ---
+logs/
+*.log
+celery_beat_schedule
+*.pid
+
+# --- coverage / test artifacts ---
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+*.coveragerc.local
+
+# --- misc things that bit us ---
+# why does jupyter keep writing these everywhere
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+# pls stop
+profile_results/
+*.prof
+flamegraph_*.svg
